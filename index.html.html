@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employer Vacancy Intake — Live in Nova Scotia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+#lins-form-wrap *{box-sizing:border-box;margin:0;padding:0;font-family:'Kanit',sans-serif}
+#lins-form-wrap{
+  --deep:#2C3967;
+  --coastal:#1848B5;
+  --wave:#0097FF;
+  --mist:#B3CEE7;
+  --mist-light:#EAF2F8;
+  --red:#C8102E;
+  --text:#1a1a1a;
+  --muted:#5a6a7a;
+  --border:#c8d8e8;
+  --bg:#f4f8fc;
+  --white:#ffffff;
+  --success:#1a6e31;
+  --success-bg:#eaf6ee;
+  --error:#b91c1c;
+  --radius:10px;
+  --radius-lg:14px;
+  max-width:900px;
+  margin:0 auto;
+  padding:0 1rem 4rem;
+  color:var(--text);
+  background:transparent;
+  line-height:1.6;
+}
+#lins-form-wrap .lins-page-header{
+  background:var(--deep);
+  border-radius:var(--radius-lg);
+  padding:1.75rem 2rem;
+  margin-bottom:2rem;
+  display:flex;
+  align-items:center;
+  gap:1.25rem;
+}
+#lins-form-wrap .lins-header-logo{
+  width:48px;height:48px;flex-shrink:0;
+}
+#lins-form-wrap .lins-header-logo svg{width:100%;height:100%}
+#lins-form-wrap .lins-header-title{color:var(--white);font-size:22px;font-weight:600;letter-spacing:0.02em}
+#lins-form-wrap .lins-header-sub{color:var(--mist);font-size:13px;font-weight:300;margin-top:3px;letter-spacing:0.03em}
+
+#lins-form-wrap .lins-progress{
+  display:flex;
+  margin-bottom:2rem;
+  border-radius:50px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--white);
+}
+#lins-form-wrap .lins-step{
+  flex:1;padding:10px 8px;text-align:center;
+  font-size:12px;font-weight:500;letter-spacing:0.04em;
+  color:var(--muted);border-right:1px solid var(--border);
+  transition:background 0.2s,color 0.2s;text-transform:uppercase;
+}
+#lins-form-wrap .lins-step:last-child{border-right:none}
+#lins-form-wrap .lins-step.active{background:var(--deep);color:var(--white)}
+#lins-form-wrap .lins-step.done{background:var(--mist-light);color:var(--coastal)}
+
+#lins-form-wrap .lins-screen{display:none}
+#lins-form-wrap .lins-screen.visible{display:block}
+
+#lins-form-wrap .lins-screen-title{
+  font-size:24px;font-weight:600;color:var(--deep);
+  margin-bottom:4px;letter-spacing:0.01em;
+}
+#lins-form-wrap .lins-screen-sub{
+  font-size:14px;color:var(--muted);font-weight:300;margin-bottom:1.5rem;
+}
+
+#lins-form-wrap .lins-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:1.25rem;
+}
+#lins-form-wrap .lins-card-title{
+  font-size:13px;font-weight:600;color:var(--coastal);
+  text-transform:uppercase;letter-spacing:0.08em;
+  margin-bottom:1.25rem;padding-bottom:0.75rem;
+  border-bottom:2px solid var(--mist-light);
+}
+
+#lins-form-wrap .lins-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#lins-form-wrap .lins-grid.full{grid-template-columns:1fr}
+#lins-form-wrap .lins-grid.three{grid-template-columns:1fr 1fr 1fr}
+#lins-form-wrap .lins-field{display:flex;flex-direction:column;gap:5px;margin-bottom:0}
+#lins-form-wrap .lins-mb{margin-bottom:14px}
+
+#lins-form-wrap .lins-label{
+  font-size:12px;color:var(--muted);font-weight:500;
+  text-transform:uppercase;letter-spacing:0.05em;
+}
+#lins-form-wrap .lins-label .req{color:var(--red);margin-left:2px}
+
+#lins-form-wrap input,
+#lins-form-wrap select,
+#lins-form-wrap textarea{
+  font-family:'Kanit',sans-serif;font-size:14px;font-weight:300;
+  color:var(--text);background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:10px 13px;width:100%;
+  outline:none;transition:border-color 0.15s,box-shadow 0.15s;
+}
+#lins-form-wrap input:focus,
+#lins-form-wrap select:focus,
+#lins-form-wrap textarea:focus{
+  border-color:var(--coastal);
+  box-shadow:0 0 0 3px rgba(24,72,181,0.1);
+}
+#lins-form-wrap input.lins-err,
+#lins-form-wrap select.lins-err{border-color:var(--error)}
+#lins-form-wrap textarea{resize:vertical;min-height:80px;line-height:1.6}
+
+#lins-form-wrap .lins-radio-group,
+#lins-form-wrap .lins-check-group{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;
+}
+#lins-form-wrap .lins-radio-opt,
+#lins-form-wrap .lins-check-opt{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:400;color:var(--text);
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:50px;padding:6px 14px;cursor:pointer;
+  transition:border-color 0.12s,background 0.12s;
+}
+#lins-form-wrap .lins-radio-opt:hover,
+#lins-form-wrap .lins-check-opt:hover{
+  border-color:var(--coastal);background:var(--mist-light);
+}
+#lins-form-wrap .lins-radio-opt input,
+#lins-form-wrap .lins-check-opt input{
+  width:auto;border:none;background:none;padding:0;
+  box-shadow:none;accent-color:var(--coastal);
+}
+
+#lins-form-wrap .lins-note{
+  font-size:11px;color:var(--muted);margin-top:4px;
+  font-weight:300;font-style:italic;
+}
+#lins-form-wrap .lins-err-msg{
+  font-size:11px;color:var(--error);margin-top:3px;display:none;font-weight:400;
+}
+
+#lins-form-wrap .lins-autofill-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;
+}
+#lins-form-wrap .lins-chip{
+  background:var(--mist-light);border:1px solid var(--mist);
+  border-radius:var(--radius);padding:10px 14px;
+}
+#lins-form-wrap .lins-chip-label{
+  font-size:10px;color:var(--coastal);font-weight:600;
+  text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;
+}
+#lins-form-wrap .lins-chip-value{
+  font-size:13px;color:var(--deep);font-weight:500;min-height:20px;
+}
+
+#lins-form-wrap .lins-vacancy-list{
+  margin-top:1rem;display:flex;flex-direction:column;gap:8px;
+}
+#lins-form-wrap .lins-vacancy-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--mist-light);border:1px solid var(--mist);
+  border-radius:var(--radius);padding:12px 16px;
+}
+#lins-form-wrap .lins-vi-title{font-size:14px;font-weight:500;color:var(--deep)}
+#lins-form-wrap .lins-vi-sub{font-size:12px;color:var(--muted);margin-top:2px;font-weight:300}
+#lins-form-wrap .lins-vi-del{
+  background:none;border:none;color:#dc2626;cursor:pointer;
+  font-size:20px;padding:0 4px;line-height:1;font-family:'Kanit',sans-serif;
+}
+
+#lins-form-wrap .lins-divider{height:1px;background:var(--mist-light);margin:1.25rem 0}
+
+#lins-form-wrap .lins-btn-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:1.5rem;gap:12px;
+}
+
+#lins-form-wrap .lins-btn{
+  font-family:'Kanit',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:12px 28px;border-radius:50px;cursor:pointer;
+  border:2px solid transparent;transition:all 0.2s;
+}
+#lins-form-wrap .lins-btn:active{transform:scale(0.98)}
+
+#lins-form-wrap .lins-btn-primary{
+  background:var(--deep);color:var(--white);border-color:var(--deep);
+}
+#lins-form-wrap .lins-btn-primary:hover{
+  background:var(--coastal);border-color:var(--coastal);
+}
+#lins-form-wrap .lins-btn-primary:disabled{
+  opacity:0.4;cursor:not-allowed;transform:none;
+}
+#lins-form-wrap .lins-btn-secondary{
+  background:var(--white);color:var(--deep);border-color:var(--deep);
+}
+#lins-form-wrap .lins-btn-secondary:hover{
+  background:var(--deep);color:var(--white);
+}
+#lins-form-wrap .lins-btn-add{
+  background:var(--white);color:var(--coastal);
+  border:2px solid var(--coastal);border-radius:50px;
+  font-family:'Kanit',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:12px 28px;cursor:pointer;width:100%;margin-top:1rem;
+  transition:all 0.2s;
+}
+#lins-form-wrap .lins-btn-add:hover{
+  background:var(--coastal);color:var(--white);
+}
+
+#lins-form-wrap .lins-err-banner{
+  background:#fef2f2;border:1px solid #fca5a5;border-radius:var(--radius);
+  padding:12px 16px;font-size:13px;color:var(--error);
+  margin-bottom:1rem;display:none;font-weight:400;
+}
+
+#lins-form-wrap .lins-config-box{
+  background:#fffbea;border:1px solid #f5c842;
+  border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.5rem;
+}
+#lins-form-wrap .lins-config-box h3{
+  font-size:13px;font-weight:600;color:#7c5a00;
+  text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem;
+}
+#lins-form-wrap .lins-config-box input{
+  border-color:#f5c842;font-size:13px;
+}
+#lins-form-wrap .lins-config-box .lins-label{color:#7c5a00}
+#lins-form-wrap .lins-config-box .lins-note{color:#9a7000}
+
+#lins-form-wrap .lins-review-stitle{
+  font-size:11px;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;
+}
+#lins-form-wrap .lins-review-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;
+}
+#lins-form-wrap .lins-ri .rl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em}
+#lins-form-wrap .lins-ri .rv{font-size:14px;color:var(--deep);font-weight:500;margin-top:1px}
+#lins-form-wrap .lins-review-vac{
+  background:var(--mist-light);border:1px solid var(--mist);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:8px;
+}
+#lins-form-wrap .lins-review-vac .rvt{font-size:14px;font-weight:600;color:var(--deep)}
+#lins-form-wrap .lins-review-vac .rvd{font-size:13px;color:var(--muted);margin-top:4px;font-weight:300}
+
+#lins-form-wrap .lins-sending{display:none;text-align:center;padding:1.5rem}
+#lins-form-wrap .lins-spinner{
+  width:32px;height:32px;border:3px solid var(--mist);
+  border-top-color:var(--coastal);border-radius:50%;
+  animation:lins-spin 0.8s linear infinite;margin:0 auto 1rem;
+}
+@keyframes lins-spin{to{transform:rotate(360deg)}}
+
+#lins-form-wrap .lins-success{text-align:center;padding:3rem 1rem}
+#lins-form-wrap .lins-success-icon{
+  width:72px;height:72px;background:var(--success-bg);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.25rem;border:2px solid #86efac;
+}
+#lins-form-wrap .lins-success-icon svg{
+  width:32px;height:32px;stroke:#1a6e31;fill:none;
+  stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+}
+#lins-form-wrap .lins-success-title{font-size:26px;font-weight:600;color:var(--deep);margin-bottom:6px}
+#lins-form-wrap .lins-success-sub{font-size:15px;color:var(--muted);font-weight:300;margin-bottom:6px}
+#lins-form-wrap .lins-ref{
+  background:var(--mist-light);border:1px solid var(--mist);
+  border-radius:var(--radius);padding:12px 24px;
+  display:inline-block;margin:1rem 0;
+  font-size:14px;color:var(--deep);font-weight:500;letter-spacing:0.05em;
+}
+#lins-form-wrap .lins-contact-note{
+  font-size:13px;color:var(--muted);font-weight:300;margin-bottom:1.5rem;
+}
+#lins-form-wrap .lins-contact-note a{color:var(--coastal);text-decoration:none}
+#lins-form-wrap .lins-contact-note a:hover{text-decoration:underline}
+
+@media(max-width:600px){
+  #lins-form-wrap .lins-grid,
+  #lins-form-wrap .lins-grid.three,
+  #lins-form-wrap .lins-autofill-row,
+  #lins-form-wrap .lins-review-grid{grid-template-columns:1fr}
+  #lins-form-wrap .lins-page-header{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="lins-form-wrap">
+
+  <div class="lins-page-header">
+    <div class="lins-header-logo">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="8" fill="#1848B5"/>
+        <text x="24" y="32" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="600" font-size="18" fill="white">NS</text>
+        <path d="M10 38 Q24 34 38 38" stroke="#B3CEE7" stroke-width="1.5" fill="none"/>
+        <path d="M12 41 Q24 37 36 41" stroke="#B3CEE7" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="lins-header-title">Employer Vacancy Intake</div>
+      <div class="lins-header-sub">Nova Scotia Office of Immigration &mdash; International Population Growth</div>
+    </div>
+  </div>
+
+  <div class="lins-config-box" id="linsConfigBox">
+    <h3>IT setup — email configuration</h3>
+    <div class="lins-grid lins-mb">
+      <div class="lins-field">
+        <label class="lins-label">IPG shared mailbox address</label>
+        <input type="email" id="cfgEmail" placeholder="ipg-vacancies@novascotia.ca">
+        <span class="lins-note">The mailbox Power Automate monitors. Save once, remove this box before sharing.</span>
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Web3Forms access key</label>
+        <input type="text" id="cfgKey" placeholder="Your Web3Forms key from web3forms.com">
+        <span class="lins-note">Free at web3forms.com — sign up with the shared mailbox address.</span>
+      </div>
+    </div>
+    <button class="lins-btn lins-btn-secondary" style="padding:8px 20px;font-size:12px" onclick="linsSaveConfig()">Save settings</button>
+    <span id="linsCfgSaved" style="font-size:12px;color:#1a6e31;margin-left:10px;display:none">Saved!</span>
+  </div>
+
+  <div class="lins-progress">
+    <div class="lins-step active" id="lstep1">1. Employer</div>
+    <div class="lins-step" id="lstep2">2. Vacancies</div>
+    <div class="lins-step" id="lstep3">3. Location</div>
+    <div class="lins-step" id="lstep4">4. Review</div>
+  </div>
+
+  <div id="linsErrBanner" class="lins-err-banner"></div>
+
+  <!-- ── SCREEN 1 ── -->
+  <div class="lins-screen visible" id="lscreen1">
+    <div class="lins-screen-title">Employer & contact information</div>
+    <div class="lins-screen-sub">Tell us about your organization and the best person to contact.</div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Organization</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Employer / organization name<span class="req">*</span></label>
+          <input type="text" id="lEmployerName" placeholder="e.g. Steele Auto Group Ltd">
+          <span class="lins-err-msg" id="lerr-lEmployerName">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">LaMPSS / registry ID</label>
+          <input type="text" id="lLampsId" placeholder="e.g. 297077">
+        </div>
+      </div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Industry sector (NAICS)<span class="req">*</span></label>
+          <select id="lIndustrySector">
+            <option value="">Select sector…</option>
+            <option>11 – Agriculture, forestry, fishing</option>
+            <option>23 – Construction</option>
+            <option>31-33 – Manufacturing</option>
+            <option>44-45 – Retail trade</option>
+            <option>48-49 – Transportation and warehousing</option>
+            <option>62 – Health care and social assistance</option>
+            <option>72 – Accommodation and food services</option>
+            <option>91 – Public administration</option>
+            <option>Other</option>
+          </select>
+          <span class="lins-err-msg" id="lerr-lIndustrySector">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">IMM readiness<span class="req">*</span></label>
+          <select id="lImmReadiness">
+            <option value="">Select…</option>
+            <option>Strong – experienced with international hiring</option>
+            <option>Moderate – some familiarity</option>
+            <option>Unknown – needs assessment</option>
+          </select>
+          <span class="lins-err-msg" id="lerr-lImmReadiness">Required</span>
+        </div>
+      </div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">AIP designated?<span class="req">*</span></label>
+          <div class="lins-radio-group">
+            <label class="lins-radio-opt"><input type="radio" name="laip" value="Yes"> Yes</label>
+            <label class="lins-radio-opt"><input type="radio" name="laip" value="No"> No</label>
+            <label class="lins-radio-opt"><input type="radio" name="laip" value="Pending"> Pending</label>
+          </div>
+          <span class="lins-err-msg" id="lerr-laip">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Previously hired internationally?</label>
+          <div class="lins-radio-group">
+            <label class="lins-radio-opt"><input type="radio" name="lprevIntl" value="Yes"> Yes</label>
+            <label class="lins-radio-opt"><input type="radio" name="lprevIntl" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Supporting organization</label>
+        <select id="lSupportingOrg">
+          <option value="">Select if applicable…</option>
+          <option>EECD – Dept. of Education and Early Childhood Dev.</option>
+          <option>CDENE</option>
+          <option>NS Apprenticeship Agency</option>
+          <option>Construction Association of Nova Scotia</option>
+          <option>ISANS</option>
+          <option>Other</option>
+          <option>None</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Hiring manager / primary contact</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Full name<span class="req">*</span></label>
+          <input type="text" id="lHmName" placeholder="Full name">
+          <span class="lins-err-msg" id="lerr-lHmName">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Title / role</label>
+          <input type="text" id="lHmTitle" placeholder="e.g. HR Manager">
+        </div>
+      </div>
+      <div class="lins-grid three">
+        <div class="lins-field">
+          <label class="lins-label">Email<span class="req">*</span></label>
+          <input type="email" id="lHmEmail" placeholder="name@company.com">
+          <span class="lins-err-msg" id="lerr-lHmEmail">Valid email required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Phone</label>
+          <input type="tel" id="lHmPhone" placeholder="902-000-0000">
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Preferred contact</label>
+          <select id="lPreferredContact">
+            <option>Email</option><option>Phone</option><option>Either</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="lins-btn-row">
+      <div></div>
+      <button class="lins-btn lins-btn-primary" onclick="linsGoTo(2)">Next: Vacancies &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ── SCREEN 2 ── -->
+  <div class="lins-screen" id="lscreen2">
+    <div class="lins-screen-title">Vacancy details</div>
+    <div class="lins-screen-sub">Enter each role and click "Add this vacancy". Repeat for each position — each becomes a separate record in SharePoint.</div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Role information</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Job title<span class="req">*</span></label>
+          <input type="text" id="lJobTitle" placeholder="e.g. Welder, Early Childhood Educator">
+          <span class="lins-err-msg" id="lerr-lJobTitle">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Number of vacancies<span class="req">*</span></label>
+          <input type="number" id="lNumVac" min="1" placeholder="e.g. 5">
+          <span class="lins-err-msg" id="lerr-lNumVac">Required</span>
+        </div>
+      </div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">NOC code (2021)<span class="req">*</span></label>
+          <input type="text" id="lNocCode" placeholder="e.g. 72106" maxlength="5" oninput="linsNocLookup(this.value)">
+          <span class="lins-note">5-digit code — TEER and category auto-fill below</span>
+          <span class="lins-err-msg" id="lerr-lNocCode">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Employment type</label>
+          <select id="lEmpType">
+            <option value="">Select…</option>
+            <option>Full-time permanent</option>
+            <option>Full-time contract</option>
+            <option>Part-time</option>
+            <option>Seasonal</option>
+          </select>
+        </div>
+      </div>
+      <div class="lins-autofill-row">
+        <div class="lins-chip"><div class="lins-chip-label">NOC description</div><div class="lins-chip-value" id="lNocDesc">—</div></div>
+        <div class="lins-chip"><div class="lins-chip-label">TEER category</div><div class="lins-chip-value" id="lTeer">—</div></div>
+        <div class="lins-chip"><div class="lins-chip-label">Broad NOC</div><div class="lins-chip-value" id="lBroadNoc">—</div></div>
+      </div>
+      <div class="lins-divider"></div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Regulated occupation?</label>
+          <div class="lins-radio-group">
+            <label class="lins-radio-opt"><input type="radio" name="lregOcc" value="Yes" onchange="linsToggleReg(true)"> Yes</label>
+            <label class="lins-radio-opt"><input type="radio" name="lregOcc" value="No" onchange="linsToggleReg(false)" checked> No</label>
+          </div>
+        </div>
+        <div class="lins-field" id="lRegulatorField" style="display:none">
+          <label class="lins-label">Regulator / licensing body</label>
+          <select id="lRegulator">
+            <option value="">Select…</option>
+            <option>NS Apprenticeship Agency</option>
+            <option>EECD – Early Childhood Educator certification</option>
+            <option>NS College of Pharmacists</option>
+            <option>NS College of Nursing</option>
+            <option>Engineers Nova Scotia</option>
+            <option>NS Social Work Registration Board</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="lins-grid">
+        <div class="lins-field">
+          <label class="lins-label">Anticipated start date</label>
+          <input type="date" id="lStartDate">
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Shift type</label>
+          <select id="lShift">
+            <option value="">Select…</option>
+            <option>Day shift</option><option>Evening shift</option>
+            <option>Night shift</option><option>Rotating shifts</option>
+            <option>Flexible / variable</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Compensation</div>
+      <div class="lins-grid three lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Wage / salary (min)<span class="req">*</span></label>
+          <input type="number" id="lWageMin" placeholder="e.g. 24.00" min="0" step="0.01">
+          <span class="lins-err-msg" id="lerr-lWageMin">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Wage / salary (max)</label>
+          <input type="number" id="lWageMax" placeholder="e.g. 32.00" min="0" step="0.01">
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Pay frequency</label>
+          <select id="lPayFreq">
+            <option>Hourly</option><option>Weekly</option>
+            <option>Bi-weekly</option><option>Annual salary</option>
+          </select>
+        </div>
+      </div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Benefits offered</label>
+          <div class="lins-check-group" id="lBenefitsGroup">
+            <label class="lins-check-opt"><input type="checkbox" value="Health"> Health</label>
+            <label class="lins-check-opt"><input type="checkbox" value="Dental"> Dental</label>
+            <label class="lins-check-opt"><input type="checkbox" value="Vision"> Vision</label>
+            <label class="lins-check-opt"><input type="checkbox" value="Pension / RRSP"> Pension / RRSP</label>
+            <label class="lins-check-opt"><input type="checkbox" value="Life insurance"> Life insurance</label>
+            <label class="lins-check-opt"><input type="checkbox" value="Paid vacation"> Paid vacation</label>
+            <label class="lins-check-opt"><input type="checkbox" value="None"> None</label>
+          </div>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Unionized?</label>
+          <div class="lins-radio-group">
+            <label class="lins-radio-opt"><input type="radio" name="lunionized" value="Yes"> Yes</label>
+            <label class="lins-radio-opt"><input type="radio" name="lunionized" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Willing to support LMIA if needed?</label>
+        <div class="lins-radio-group">
+          <label class="lins-radio-opt"><input type="radio" name="llmia" value="Yes"> Yes</label>
+          <label class="lins-radio-opt"><input type="radio" name="llmia" value="No"> No</label>
+          <label class="lins-radio-opt"><input type="radio" name="llmia" value="Unsure"> Unsure</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Candidate requirements (Express Entry filters)</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Minimum education</label>
+          <select id="lMinEdu">
+            <option value="">Select…</option>
+            <option>No formal education required</option>
+            <option>High school diploma / GED</option>
+            <option>Trade certification / Red Seal</option>
+            <option>College diploma (1–2 year)</option>
+            <option>College diploma (3+ year)</option>
+            <option>Bachelor's degree</option>
+            <option>Graduate degree (master's / PhD)</option>
+            <option>Professional degree (MD, JD, etc.)</option>
+          </select>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Minimum experience</label>
+          <select id="lMinExp">
+            <option value="">Select…</option>
+            <option>No experience required</option>
+            <option>Less than 1 year</option>
+            <option>1–2 years</option>
+            <option>3–4 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+      </div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Language requirement</label>
+          <select id="lLang">
+            <option value="">Select…</option>
+            <option>English only</option>
+            <option>French only</option>
+            <option>Bilingual (English and French)</option>
+            <option>Either English or French</option>
+            <option>No language requirement specified</option>
+          </select>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Minimum CLB / NCLC level</label>
+          <select id="lMinCLB">
+            <option value="">Select…</option>
+            <option>CLB 4 – Basic</option><option>CLB 5</option><option>CLB 6</option>
+            <option>CLB 7 – Intermediate</option><option>CLB 8</option>
+            <option>CLB 9 – Advanced</option><option>CLB 10+</option>
+            <option>Not applicable</option>
+          </select>
+        </div>
+      </div>
+      <div class="lins-field lins-mb">
+        <label class="lins-label">Certifications or licences required</label>
+        <input type="text" id="lCerts" placeholder="e.g. Red Seal, EECD Level 2, Class 1 Driver's Licence">
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Other qualifications / notes</label>
+        <textarea id="lOtherQual" placeholder="e.g. 3–4 year apprenticeship preferred…"></textarea>
+      </div>
+    </div>
+
+    <button class="lins-btn-add" onclick="linsAddVacancy()">+ Add this vacancy to submission</button>
+    <div class="lins-vacancy-list" id="lVacancyList"></div>
+
+    <div class="lins-btn-row">
+      <button class="lins-btn lins-btn-secondary" onclick="linsGoTo(1)">&larr; Back</button>
+      <button class="lins-btn lins-btn-primary" id="lBtnNextLoc" onclick="linsGoTo(3)" disabled>Next: Location &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ── SCREEN 3 ── -->
+  <div class="lins-screen" id="lscreen3">
+    <div class="lins-screen-title">Location & settlement support</div>
+    <div class="lins-screen-sub">Tell us where the roles are based and what support you can offer incoming workers.</div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Work location</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">NS county / region<span class="req">*</span></label>
+          <select id="lCounty">
+            <option value="">Select primary location…</option>
+            <option>Province-wide (all counties)</option>
+            <option>Halifax Regional Municipality</option>
+            <option>Cape Breton</option><option>Colchester</option>
+            <option>Cumberland</option><option>Pictou</option>
+            <option>Antigonish</option><option>Guysborough</option>
+            <option>Inverness</option><option>Richmond</option>
+            <option>Victoria</option><option>Hants</option>
+            <option>Kings</option><option>Annapolis</option>
+            <option>Digby</option><option>Yarmouth</option>
+            <option>Shelburne</option><option>Queens</option>
+            <option>Lunenburg</option>
+          </select>
+          <span class="lins-err-msg" id="lerr-lCounty">Required</span>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Specific community</label>
+          <input type="text" id="lCommunity" placeholder="e.g. Truro, New Glasgow, Sydney">
+        </div>
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Remote / hybrid available?</label>
+        <div class="lins-radio-group">
+          <label class="lins-radio-opt"><input type="radio" name="lremote" value="Yes – fully remote"> Yes – remote</label>
+          <label class="lins-radio-opt"><input type="radio" name="lremote" value="No – on-site only"> No – on-site</label>
+          <label class="lins-radio-opt"><input type="radio" name="lremote" value="Hybrid"> Hybrid</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Settlement support</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Housing support?</label>
+          <select id="lHousing">
+            <option value="">Select…</option>
+            <option>Yes – employer-provided housing</option>
+            <option>Yes – housing assistance / subsidy</option>
+            <option>Yes – help finding accommodation</option>
+            <option>No</option>
+          </select>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Transportation support?</label>
+          <select id="lTransport">
+            <option value="">Select…</option>
+            <option>Yes – employer-provided transport</option>
+            <option>Yes – relocation assistance</option>
+            <option>Yes – transportation allowance</option>
+            <option>No</option>
+          </select>
+        </div>
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Other settlement supports</label>
+        <input type="text" id="lOtherSupports" placeholder="e.g. language training, childcare, mentorship">
+      </div>
+    </div>
+
+    <div class="lins-card">
+      <div class="lins-card-title">Express Entry targeting</div>
+      <div class="lins-grid lins-mb">
+        <div class="lins-field">
+          <label class="lins-label">Lead source</label>
+          <select id="lLeadSource">
+            <option value="">Select…</option>
+            <option>Express Entry pool (direct NOI)</option>
+            <option>Destination Canada</option>
+            <option>Atlantic Immigration Program (AIP)</option>
+            <option>Job fair / employer mission</option>
+            <option>Direct referral</option>
+            <option>Sector-specific campaign</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="lins-field">
+          <label class="lins-label">Preferred source countries</label>
+          <input type="text" id="lSourceCountries" placeholder="e.g. Philippines, Nigeria, Brazil">
+          <span class="lins-note">Separate with commas</span>
+        </div>
+      </div>
+      <div class="lins-field">
+        <label class="lins-label">Eligible Express Entry streams</label>
+        <div class="lins-check-group" id="lEEStreams">
+          <label class="lins-check-opt"><input type="checkbox" value="FSWP"> FSWP</label>
+          <label class="lins-check-opt"><input type="checkbox" value="FSTP"> FSTP</label>
+          <label class="lins-check-opt"><input type="checkbox" value="CEC"> CEC</label>
+          <label class="lins-check-opt"><input type="checkbox" value="NSNP – Labour Market"> NSNP – Labour Market</label>
+          <label class="lins-check-opt"><input type="checkbox" value="NSNP – Skilled Worker"> NSNP – Skilled Worker</label>
+          <label class="lins-check-opt"><input type="checkbox" value="Unsure"> Unsure</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="lins-btn-row">
+      <button class="lins-btn lins-btn-secondary" onclick="linsGoTo(2)">&larr; Back</button>
+      <button class="lins-btn lins-btn-primary" onclick="linsGoTo(4)">Review & submit &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ── SCREEN 4 ── -->
+  <div class="lins-screen" id="lscreen4">
+    <div class="lins-screen-title">Review your submission</div>
+    <div class="lins-screen-sub">Check everything below before submitting. Use back to make changes.</div>
+    <div class="lins-card" id="lReviewContent"></div>
+    <div class="lins-sending" id="linsSending">
+      <div class="lins-spinner"></div>
+      <div style="font-size:14px;color:#5a6a7a;font-weight:300">Sending to IPG team…</div>
+    </div>
+    <div class="lins-btn-row">
+      <button class="lins-btn lins-btn-secondary" onclick="linsGoTo(3)">&larr; Back</button>
+      <button class="lins-btn lins-btn-primary" id="lBtnSubmit" onclick="linsSubmit()">Submit vacancy information</button>
+    </div>
+  </div>
+
+  <!-- ── SCREEN 5 ── -->
+  <div class="lins-screen" id="lscreen5">
+    <div class="lins-success">
+      <div class="lins-success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="lins-success-title">Submission received</div>
+      <div class="lins-success-sub" id="lSuccessMsg"></div>
+      <div class="lins-ref" id="lRefBox"></div>
+      <div class="lins-contact-note">
+        A member of the NS Office of Immigration IPG team will follow up within 5 business days.<br>
+        Questions? Contact <a href="mailto:ipg@novascotia.ca">ipg@novascotia.ca</a>
+      </div>
+      <button class="lins-btn lins-btn-secondary" onclick="linsReset()">Submit another vacancy</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const LINS_KEY='lins_cfg';
+let linsCfg=JSON.parse(localStorage.getItem(LINS_KEY)||'{}');
+let linsVacancies=[];
+
+const LINS_NOC={
+  '72106':{desc:'Welders and related machine operators',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '72104':{desc:'Boilermakers',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '72310':{desc:'Carpenters',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '72500':{desc:'Crane operators',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '72401':{desc:'Heavy-duty equipment mechanics',teer:'TEER 2',broad:'7 – Trades, transport and equipment operators'},
+  '72410':{desc:'Automotive service technicians',teer:'TEER 2',broad:'7 – Trades, transport and equipment operators'},
+  '73100':{desc:'Concrete finishers',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '73102':{desc:'Plasterers, drywall installers and finishers',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '73400':{desc:'Heavy equipment operators',teer:'TEER 3',broad:'7 – Trades, transport and equipment operators'},
+  '75110':{desc:'Construction trades helpers and labourers',teer:'TEER 4',broad:'7 – Trades, transport and equipment operators'},
+  '42202':{desc:'Early childhood educators and assistants',teer:'TEER 3',broad:'4 – Education, law and social services'},
+  '42201':{desc:'Social and community service workers',teer:'TEER 3',broad:'4 – Education, law and social services'},
+  '41300':{desc:'Social workers',teer:'TEER 1',broad:'4 – Education, law and social services'},
+  '31120':{desc:'Pharmacists',teer:'TEER 1',broad:'3 – Health occupations'},
+  '22300':{desc:'Civil engineering technologists and technicians',teer:'TEER 2',broad:'2 – Natural and applied sciences'},
+  '22213':{desc:'Survey technologists and technicians',teer:'TEER 2',broad:'2 – Natural and applied sciences'},
+  '21203':{desc:'Land surveyors',teer:'TEER 1',broad:'2 – Natural and applied sciences'},
+  '70010':{desc:'Construction managers',teer:'TEER 0',broad:'0 – Management'},
+  '70011':{desc:'Home building and renovation managers',teer:'TEER 0',broad:'0 – Management'},
+  '72014':{desc:'Contractors and supervisors, construction trades',teer:'TEER 2',broad:'7 – Trades, transport and equipment operators'},
+  '72020':{desc:'Contractors and supervisors, mechanic trades',teer:'TEER 2',broad:'7 – Trades, transport and equipment operators'},
+  '13110':{desc:'Administrative assistants',teer:'TEER 3',broad:'1 – Business, finance and administration'},
+  '13201':{desc:'Managers, logistics and supply chain',teer:'TEER 2',broad:'1 – Business, finance and administration'},
+};
+
+function linsNocLookup(val){
+  val=val.trim();const d=LINS_NOC[val];
+  document.getElementById('lNocDesc').textContent=val.length===5?(d?d.desc:'Not found'):'—';
+  document.getElementById('lTeer').textContent=d&&val.length===5?d.teer:'—';
+  document.getElementById('lBroadNoc').textContent=d&&val.length===5?d.broad:'—';
+}
+function linsToggleReg(show){document.getElementById('lRegulatorField').style.display=show?'block':'none';}
+function linsGetChecked(id){return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(c=>c.value).join(', ');}
+function linsGetRadio(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function linsV(id){return document.getElementById(id).value.trim();}
+
+function linsValidate1(){
+  let ok=true;
+  [['lEmployerName'],['lIndustrySector'],['lImmReadiness'],['lHmName']].forEach(([id])=>{
+    const el=document.getElementById(id),empty=!el.value.trim();
+    el.classList.toggle('lins-err',empty);
+    document.getElementById('lerr-'+id).style.display=empty?'block':'none';
+    if(empty)ok=false;
+  });
+  const em=document.getElementById('lHmEmail');
+  const emailOk=em.value.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
+  em.classList.toggle('lins-err',!emailOk);
+  document.getElementById('lerr-lHmEmail').style.display=emailOk?'none':'block';
+  if(!emailOk)ok=false;
+  const aip=linsGetRadio('laip');
+  document.getElementById('lerr-laip').style.display=aip?'none':'block';
+  if(!aip)ok=false;
+  return ok;
+}
+function linsValidate3(){
+  const el=document.getElementById('lCounty'),ok=!!el.value;
+  el.classList.toggle('lins-err',!ok);
+  document.getElementById('lerr-lCounty').style.display=ok?'none':'block';
+  return ok;
+}
+
+function linsAddVacancy(){
+  let ok=true;
+  [['lJobTitle'],['lNumVac'],['lNocCode'],['lWageMin']].forEach(([id])=>{
+    const el=document.getElementById(id),empty=!el.value.trim();
+    el.classList.toggle('lins-err',empty);
+    document.getElementById('lerr-'+id).style.display=empty?'block':'none';
+    if(empty)ok=false;
+  });
+  if(!ok)return;
+  const noc=linsV('lNocCode'),nd=LINS_NOC[noc]||{};
+  linsVacancies.push({
+    jobTitle:linsV('lJobTitle'),numVacancies:parseInt(linsV('lNumVac')),
+    nocCode:noc,nocDescription:nd.desc||'',teerCategory:nd.teer||'',broadNOC:nd.broad||'',
+    employmentType:linsV('lEmpType'),startDate:linsV('lStartDate'),
+    regulatedOccupation:linsGetRadio('lregOcc')||'No',regulatorBody:linsV('lRegulator'),
+    shiftType:linsV('lShift'),
+    wageMin:parseFloat(linsV('lWageMin'))||0,wageMax:parseFloat(linsV('lWageMax'))||0,
+    payFrequency:linsV('lPayFreq'),benefits:linsGetChecked('lBenefitsGroup'),
+    unionized:linsGetRadio('lunionized'),lmiaWilling:linsGetRadio('llmia'),
+    minEducation:linsV('lMinEdu'),minExperience:linsV('lMinExp'),
+    languageRequirement:linsV('lLang'),minCLBLevel:linsV('lMinCLB'),
+    certificationsRequired:linsV('lCerts'),otherQualifications:linsV('lOtherQual'),
+  });
+  linsRenderVacancies();linsClearVacForm();
+  document.getElementById('lBtnNextLoc').disabled=false;
+}
+
+function linsRenderVacancies(){
+  document.getElementById('lVacancyList').innerHTML=linsVacancies.map((v,i)=>
+    '<div class="lins-vacancy-item"><div>'+
+    '<div class="lins-vi-title">'+v.jobTitle+' &mdash; '+v.numVacancies+' position'+(v.numVacancies!==1?'s':'')+'</div>'+
+    '<div class="lins-vi-sub">NOC '+v.nocCode+(v.teerCategory?' | '+v.teerCategory:'')+' | $'+v.wageMin.toFixed(2)+' '+v.payFrequency+'</div>'+
+    '</div><button class="lins-vi-del" onclick="linsRemoveVac('+i+')">&times;</button></div>'
+  ).join('');
+}
+function linsRemoveVac(i){linsVacancies.splice(i,1);linsRenderVacancies();document.getElementById('lBtnNextLoc').disabled=linsVacancies.length===0;}
+
+function linsClearVacForm(){
+  ['lJobTitle','lNumVac','lNocCode','lWageMin','lWageMax','lCerts','lOtherQual','lStartDate'].forEach(id=>document.getElementById(id).value='');
+  ['lEmpType','lShift','lMinEdu','lMinExp','lLang','lMinCLB','lRegulator'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  document.querySelectorAll('#lBenefitsGroup input,input[name="lregOcc"],input[name="lunionized"],input[name="llmia"]').forEach(el=>el.checked=false);
+  document.querySelector('input[name="lregOcc"][value="No"]').checked=true;
+  document.getElementById('lRegulatorField').style.display='none';
+  ['lNocDesc','lTeer','lBroadNoc'].forEach(id=>document.getElementById(id).textContent='—');
+}
+
+function linsGoTo(n){
+  if(n===2&&!linsValidate1())return;
+  if(n===4&&!linsValidate3())return;
+  if(n===4)linsBuildReview();
+  document.querySelectorAll('.lins-screen').forEach(s=>s.classList.remove('visible'));
+  document.getElementById('lscreen'+n).classList.add('visible');
+  [1,2,3,4].forEach(i=>{
+    const el=document.getElementById('lstep'+i);if(!el)return;
+    el.classList.remove('active','done');
+    if(i<n)el.classList.add('done');else if(i===n)el.classList.add('active');
+  });
+  window.scrollTo(0,0);linsHideErr();
+}
+
+function linsRi(label,val){return val?'<div class="lins-ri"><div class="rl">'+label+'</div><div class="rv">'+val+'</div></div>':'';}
+
+function linsBuildReview(){
+  let h='<div class="lins-card-title">Review — '+linsV('lEmployerName')+'</div>';
+  h+='<div class="lins-review-stitle">Employer</div><div class="lins-review-grid">';
+  h+=linsRi('Organization',linsV('lEmployerName'))+linsRi('LaMPSS ID',linsV('lLampsId'))+linsRi('Sector',linsV('lIndustrySector'))+linsRi('IMM readiness',linsV('lImmReadiness'))+linsRi('AIP',linsGetRadio('laip'))+linsRi('Prev. intl hire',linsGetRadio('lprevIntl'))+linsRi('Supporting org',linsV('lSupportingOrg'));
+  h+='</div><div class="lins-divider"></div><div class="lins-review-stitle">Hiring manager</div><div class="lins-review-grid">';
+  h+=linsRi('Name',linsV('lHmName'))+linsRi('Title',linsV('lHmTitle'))+linsRi('Email',linsV('lHmEmail'))+linsRi('Phone',linsV('lHmPhone'))+linsRi('Preferred contact',linsV('lPreferredContact'));
+  h+='</div><div class="lins-divider"></div><div class="lins-review-stitle">Vacancies ('+linsVacancies.length+')</div>';
+  linsVacancies.forEach((v,i)=>{
+    h+='<div class="lins-review-vac"><div class="rvt">'+(i+1)+'. '+v.jobTitle+' &mdash; '+v.numVacancies+' position'+(v.numVacancies!==1?'s':'')+'</div>';
+    h+='<div class="rvd">NOC '+v.nocCode+(v.teerCategory?' | '+v.teerCategory:'')+(v.nocDescription?' | '+v.nocDescription:'')+'</div>';
+    h+='<div class="rvd">$'+v.wageMin.toFixed(2)+(v.wageMax?' – $'+v.wageMax.toFixed(2):'')+' '+v.payFrequency+(v.minCLBLevel?' | CLB: '+v.minCLBLevel:'')+'</div></div>';
+  });
+  h+='<div class="lins-divider"></div><div class="lins-review-stitle">Location & Express Entry</div><div class="lins-review-grid">';
+  h+=linsRi('NS county',linsV('lCounty'))+linsRi('Community',linsV('lCommunity'))+linsRi('Remote',linsGetRadio('lremote'))+linsRi('Housing',linsV('lHousing'))+linsRi('Transport',linsV('lTransport'))+linsRi('Lead source',linsV('lLeadSource'))+linsRi('Source countries',linsV('lSourceCountries'))+linsRi('EE streams',linsGetChecked('lEEStreams'));
+  h+='</div>';
+  document.getElementById('lReviewContent').innerHTML=h;
+}
+
+function linsBuildEmail(payload,ref){
+  let b='=== NS IPG EMPLOYER VACANCY SUBMISSION ===\nReference: '+ref+'\nSubmitted: '+new Date().toLocaleString('en-CA')+'\n\n';
+  b+='--- EMPLOYER ---\nName: '+payload.employer.name+'\nLaMPSS ID: '+(payload.employer.lampsId||'—')+'\nSector: '+payload.employer.industrySector+'\nIMM Readiness: '+payload.employer.immReadiness+'\nAIP: '+payload.employer.aipDesignated+'\nPrev Intl Hire: '+(payload.employer.previouslyHiredInternationally||'—')+'\nSupporting Org: '+(payload.employer.supportingOrg||'—')+'\n\n';
+  b+='--- HIRING MANAGER ---\nName: '+payload.hiringManager.name+'\nTitle: '+(payload.hiringManager.title||'—')+'\nEmail: '+payload.hiringManager.email+'\nPhone: '+(payload.hiringManager.phone||'—')+'\n\n';
+  b+='--- LOCATION ---\nNS County: '+payload.location.nsCounty+'\nCommunity: '+(payload.location.specificCommunity||'—')+'\nRemote: '+(payload.location.remoteAvailable||'—')+'\nHousing: '+(payload.location.housingSupport||'—')+'\nTransport: '+(payload.location.transportationSupport||'—')+'\nLead Source: '+(payload.expressEntry.leadSource||'—')+'\nSource Countries: '+(payload.expressEntry.sourceCountries||'—')+'\nEE Streams: '+(payload.expressEntry.eeStreams||'—')+'\n\n';
+  b+='--- VACANCIES ('+payload.vacancies.length+') ---\n\n';
+  payload.vacancies.forEach((v,i)=>{
+    b+='VACANCY '+(i+1)+'\nJob Title: '+v.jobTitle+'\nVacancies: '+v.numVacancies+'\nNOC: '+v.nocCode+'\nDescription: '+(v.nocDescription||'—')+'\nTEER: '+(v.teerCategory||'—')+'\nBroad NOC: '+(v.broadNOC||'—')+'\nEmployment Type: '+(v.employmentType||'—')+'\nStart Date: '+(v.startDate||'—')+'\nRegulated: '+v.regulatedOccupation+'\nRegulator: '+(v.regulatorBody||'—')+'\nShift: '+(v.shiftType||'—')+'\nWage Min: $'+v.wageMin.toFixed(2)+'\nWage Max: $'+(v.wageMax?v.wageMax.toFixed(2):'—')+'\nPay Frequency: '+v.payFrequency+'\nBenefits: '+(v.benefits||'—')+'\nUnionized: '+(v.unionized||'—')+'\nLMIA: '+(v.lmiaWilling||'—')+'\nMin Education: '+(v.minEducation||'—')+'\nMin Experience: '+(v.minExperience||'—')+'\nLanguage: '+(v.languageRequirement||'—')+'\nMin CLB: '+(v.minCLBLevel||'—')+'\nCertifications: '+(v.certificationsRequired||'—')+'\nOther Quals: '+(v.otherQualifications||'—')+'\n\n';
+  });
+  b+='=== END ===\nIPG_JSON: '+JSON.stringify(payload);
+  return b;
+}
+
+async function linsSubmit(){
+  linsHideErr();
+  const ref='NS-IPG-'+Date.now().toString(36).toUpperCase().slice(-6);
+  const payload={
+    reference:ref,submissionDate:new Date().toISOString(),status:'New',
+    employer:{name:linsV('lEmployerName'),lampsId:linsV('lLampsId'),industrySector:linsV('lIndustrySector'),immReadiness:linsV('lImmReadiness'),aipDesignated:linsGetRadio('laip'),previouslyHiredInternationally:linsGetRadio('lprevIntl'),supportingOrg:linsV('lSupportingOrg')},
+    hiringManager:{name:linsV('lHmName'),title:linsV('lHmTitle'),email:linsV('lHmEmail'),phone:linsV('lHmPhone'),preferredContact:linsV('lPreferredContact')},
+    location:{nsCounty:linsV('lCounty'),specificCommunity:linsV('lCommunity'),remoteAvailable:linsGetRadio('lremote'),housingSupport:linsV('lHousing'),transportationSupport:linsV('lTransport'),otherSupports:linsV('lOtherSupports')},
+    expressEntry:{leadSource:linsV('lLeadSource'),sourceCountries:linsV('lSourceCountries'),eeStreams:linsGetChecked('lEEStreams')},
+    vacancies:linsVacancies,
+  };
+  document.getElementById('linsSending').style.display='block';
+  document.getElementById('lBtnSubmit').disabled=true;
+  document.getElementById('lReviewContent').style.opacity='0.4';
+
+  const accessKey=linsCfg.key||'';
+  const toEmail=linsCfg.email||'ipg-vacancies@novascotia.ca';
+
+  if(!accessKey){
+    await new Promise(r=>setTimeout(r,800));
+    document.getElementById('linsSending').style.display='none';
+    document.getElementById('lReviewContent').style.opacity='1';
+    document.getElementById('lBtnSubmit').disabled=false;
+    linsShowErr('No Web3Forms key configured. Ask your IT team to add the key to the setup box at the top of the form.');
+    return;
+  }
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        access_key:accessKey,
+        subject:'[NS IPG] New vacancy submission — '+payload.employer.name+' ('+linsVacancies.length+' role'+(linsVacancies.length!==1?'s':'')+')',
+        from_name:payload.employer.name,
+        email:payload.hiringManager.email,
+        message:linsBuildEmail(payload,ref),
+      })
+    });
+    const data=await res.json();
+    if(!data.success)throw new Error(data.message||'Send failed');
+    document.getElementById('lSuccessMsg').textContent=payload.employer.name+' — '+linsVacancies.length+' vacancy record'+(linsVacancies.length!==1?'s':'')+' submitted successfully.';
+    document.getElementById('lRefBox').textContent='Reference: '+ref;
+    linsGoTo(5);
+  }catch(err){
+    document.getElementById('linsSending').style.display='none';
+    document.getElementById('lReviewContent').style.opacity='1';
+    document.getElementById('lBtnSubmit').disabled=false;
+    linsShowErr('Submission failed — please try again or email ipg@novascotia.ca. Error: '+err.message);
+  }
+}
+
+function linsShowErr(msg){const b=document.getElementById('linsErrBanner');b.textContent=msg;b.style.display='block';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function linsHideErr(){document.getElementById('linsErrBanner').style.display='none';}
+
+function linsReset(){
+  linsVacancies=[];
+  document.querySelectorAll('#lins-form-wrap input[type=text],#lins-form-wrap input[type=email],#lins-form-wrap input[type=tel],#lins-form-wrap input[type=number],#lins-form-wrap input[type=date],#lins-form-wrap textarea').forEach(el=>el.value='');
+  document.querySelectorAll('#lins-form-wrap select').forEach(el=>el.selectedIndex=0);
+  document.querySelectorAll('#lins-form-wrap input[type=radio],#lins-form-wrap input[type=checkbox]').forEach(el=>el.checked=false);
+  linsRenderVacancies();
+  document.getElementById('lBtnNextLoc').disabled=true;
+  linsGoTo(1);
+}
+
+function linsSaveConfig(){
+  linsCfg={email:document.getElementById('cfgEmail').value.trim(),key:document.getElementById('cfgKey').value.trim()};
+  localStorage.setItem(LINS_KEY,JSON.stringify(linsCfg));
+  document.getElementById('linsCfgSaved').style.display='inline';
+  setTimeout(()=>document.getElementById('linsCfgSaved').style.display='none',2500);
+}
+
+if(linsCfg.email)document.getElementById('cfgEmail').value=linsCfg.email;
+if(linsCfg.key)document.getElementById('cfgKey').value=linsCfg.key;
+</script>
+</body>
+</html>
